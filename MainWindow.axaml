@@ -5,95 +5,109 @@
         x:DataType="local:MainWindowViewModel"
         Title="{Binding IkkunaOtsikko}" Icon="/Assets/icon.ico" Width="1910" Height="720"
         Topmost="{Binding AinaPaalla, Source={x:Static local:SovellusAsetukset.Instance}}"
+        FontFamily="{Binding KayttoliittymaFontti, Source={x:Static local:SovellusAsetukset.Instance}}"
+        Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}"
         Background="{Binding IkkunanTausta, Source={x:Static local:SovellusAsetukset.Instance}}">
 
     <Grid>
         <DockPanel Margin="10">
         
-        <!-- VÄLILEHDET-->
-        <StackPanel DockPanel.Dock="Top" 
-                    Orientation="Horizontal" 
-                    Margin="0,0,0,10" 
-                    Spacing="0">
-            <ListBox ItemsSource="{Binding Valilehdet}" SelectedItem="{Binding AktiivinenValilehti}" Background="Transparent" Padding="0" Margin="0">
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" /></ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
-                <ListBox.Styles>
-                    <Style Selector="ListBoxItem">
-                        <Setter Property="Padding" Value="0"/>
-                        <Setter Property="Margin" Value="0"/>
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="BorderThickness" Value="0"/>
-                    </Style>
+        <!-- VÄLILEHDET (Sulava & Välitön vaihto ilman viiveitä, vaakaliuku yli mahtuville) -->
+        <Grid Name="pnlValilehtiRivi"
+              DockPanel.Dock="Top"
+              Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+                <ScrollViewer Name="svValilehdet"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled"
+                              AllowAutoHide="False"
+                              Padding="0">
+                    <ScrollViewer.Styles>
+                        <Style Selector="ScrollBar:horizontal">
+                            <Setter Property="AllowAutoHide" Value="False"/>
+                        </Style>
+                    </ScrollViewer.Styles>
+                    <ListBox Name="lstValilehdet" ItemsSource="{Binding Valilehdet}" SelectedItem="{Binding AktiivinenValilehti}" Background="Transparent" Padding="0" Margin="0">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Margin" Value="0"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                            </Style>
 
-                    <Style Selector="Border.tab-box">
-                        <Setter Property="Margin" Value="0,0,5,0"/>
-                        <Setter Property="Background" Value="{DynamicResource ButtonBackground}"/>
-                        <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}"/>
-                        <Setter Property="BorderThickness" Value="1"/>
-                        <Setter Property="CornerRadius" Value="3"/>
-                        <Setter Property="ClipToBounds" Value="True"/>
-                        <Setter Property="MaxWidth" Value="240"/>
-                        <Setter Property="Cursor" Value="Hand"/>
-                    </Style>
+                            <Style Selector="Border.tab-box">
+                                <Setter Property="Margin" Value="0,0,5,0"/>
+                                <Setter Property="Background" Value="{DynamicResource ButtonBackground}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="CornerRadius" Value="3"/>
+                                <Setter Property="ClipToBounds" Value="True"/>
+                                <Setter Property="MaxWidth" Value="240"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                            </Style>
 
-                    <Style Selector="ListBoxItem:selected Border.tab-box">
-                        <Setter Property="Background" Value="{Binding ValintaTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/> 
-                        <Setter Property="BorderBrush" Value="{Binding ValintaTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/>
-                    </Style>
-                    <Style Selector="ListBoxItem:selected TextBlock">
-                        <Setter Property="Foreground" Value="White"/>
-                    </Style>
-                    <Style Selector="ListBoxItem:selected Button">
-                        <Setter Property="Foreground" Value="White"/>
-                    </Style>
-                </ListBox.Styles>
-                
-                <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="local:Valilehti">
-                        <Border Classes="tab-box" 
-                                PointerPressed="Tab_PointerPressed"
-                                PointerMoved="Tab_PointerMoved"
-                                PointerReleased="Tab_PointerReleased">
-                            <StackPanel Orientation="Horizontal" Height="30">
-                                <TextBlock Text="{Binding Otsikko}" VerticalAlignment="Center" Margin="10,0,5,0" MinWidth="50" />
-                                <Button Content="✕" 
-                                        Click="TabCloseButton_Click"
-                                        CommandParameter="{Binding}" 
-                                        Background="Transparent" 
-                                        BorderThickness="0" 
-                                        VerticalAlignment="Center" 
-                                        Margin="0,0,5,0" 
-                                        Padding="5,0"
-                                        IsTabStop="False"
-                                        Cursor="Arrow"/>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+                            <Style Selector="ListBoxItem:selected Border.tab-box">
+                                <Setter Property="Background" Value="{Binding ValintaTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/> 
+                                <Setter Property="BorderBrush" Value="{Binding ValintaTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                            </Style>
+                            <Style Selector="ListBoxItem:selected TextBlock">
+                                <Setter Property="Foreground" Value="White"/>
+                            </Style>
+                            <Style Selector="ListBoxItem:selected Button">
+                                <Setter Property="Foreground" Value="White"/>
+                            </Style>
+                        </ListBox.Styles>
+                        
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="local:Valilehti">
+                                <Border Classes="tab-box" 
+                                        PointerPressed="Tab_PointerPressed"
+                                        PointerMoved="Tab_PointerMoved"
+                                        PointerReleased="Tab_PointerReleased">
+                                    <StackPanel Orientation="Horizontal" Height="30">
+                                        <TextBlock Text="{Binding Otsikko}" VerticalAlignment="Center" Margin="10,0,5,0" MinWidth="50" />
+                                        <Button Content="✕" 
+                                                Click="TabCloseButton_Click"
+                                                CommandParameter="{Binding}" 
+                                                Background="Transparent" 
+                                                BorderThickness="0" 
+                                                VerticalAlignment="Center" 
+                                                Margin="0,0,5,0" 
+                                                Padding="5,0"
+                                                IsTabStop="False"
+                                                Cursor="Arrow"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
 
-            <Button Content="+" Command="{Binding LisaaValilehtiCommand}" Width="32" Height="32" VerticalAlignment="Top" CornerRadius="3" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
-        </StackPanel>
+                <Button Content="+" Command="{Binding LisaaValilehtiCommand}" Width="32" Height="32" VerticalAlignment="Top" Margin="2,0,0,0" CornerRadius="3" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+            </StackPanel>
+        </Grid>
         
-        <!-- YLÄPALKKI: SUODATTIMET-->
+        <!-- YLÄPALKKI: SUODATTIMET (Responsiivinen: skaalautuu pehmeästi vain alaspäin tarvittaessa) -->
         <Viewbox DockPanel.Dock="Top" 
                  Stretch="Uniform" 
-                 StretchDirection="Both" 
-                 HorizontalAlignment="Stretch" 
+                 StretchDirection="DownOnly" 
+                 HorizontalAlignment="Left" 
                  VerticalAlignment="Top" 
                  Margin="0,0,0,8">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
             
             <!-- HAKU -->
             <StackPanel Margin="0,0,14,5">
-                <TextBlock Text="Haku" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                <AccessText Text="_Haku" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
                 <Grid Width="310">
-                    <TextBox Name="txtHaku" Text="{Binding Haku}" Padding="6,6,24,6" PlaceholderText="Hae ohjelman nimellä..." />
+                    <TextBox Name="txtHaku" Text="{Binding Haku}" Padding="6,6,24,6" PlaceholderText="Hae ohjelman nimellä..." KeyDown="TxtHaku_KeyDown" />
                     <Button Content="✕" 
                             IsTabStop="False"
-                            IsVisible="{Binding Haku.Length}"
+                            IsVisible="{Binding OnkoHakutekstia}"
                             Click="TyhjennaHaku_Click"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -103,25 +117,21 @@
                             Padding="4,2"
                             Cursor="Hand" />
                 </Grid>
-                <CheckBox Content="Hae myös kuvauksesta" IsChecked="{Binding HaeKuvauksesta}" Margin="0,5,0,0" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                <CheckBox IsChecked="{Binding HaeKuvauksesta}" Margin="0,5,0,0" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                    <AccessText Text="Hae m_yös kuvauksesta" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                </CheckBox>
             </StackPanel>
 
-            <!-- TOIMITUS -->
+            <!-- KANAVA (Haun jälkeen) -->
             <StackPanel Margin="0,0,14,5">
-                <TextBlock Text="Toimitus" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                <ComboBox ItemsSource="{Binding Toimitukset}" SelectedItem="{Binding Toimitus}" Width="320" MaxDropDownHeight="450" />
-            </StackPanel>
-
-            <!-- KANAVA -->
-            <StackPanel Margin="0,0,14,5">
-                <TextBlock Text="Kanava" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                <AccessText Text="_Kanava" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
                 <DropDownButton Name="btnKanavat" Content="{Binding ValitutKanavatTeksti}" Width="165">
                     <DropDownButton.Flyout>
                         <Flyout Placement="BottomEdgeAlignedLeft">
                             <ScrollViewer MaxHeight="350" Width="195" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                 <ItemsControl ItemsSource="{Binding KanavatLista}" Margin="0,0,5,0">
                                     <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
+                                        <DataTemplate x:DataType="local:KanavaValinta">
                                             <CheckBox Content="{Binding Nimi}" IsChecked="{Binding IsSelected}" Margin="0,2" />
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
@@ -132,96 +142,64 @@
                 </DropDownButton>
             </StackPanel>
 
-            <!-- PÄIVÄMÄÄRÄVÄLI -->
-            <!-- Valintaruutu on puussa ensimmäisenä (Grid.Row=1), joten Tab saapuu siihen ennen syöttökenttiä -->
-            <Grid Margin="0,0,14,5" RowDefinitions="Auto,Auto">
-                <CheckBox Grid.Row="1" 
-                          Name="chkValilla" 
-                          Content="Hae päivämäärävälillä" 
-                          IsChecked="{Binding HaeValilla}" 
-                          Margin="0,5,0,0" 
-                          Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto">
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="Alku pvm" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                        <CalendarDatePicker Name="dtpAlku" SelectedDate="{Binding AlkuPvm}" IsEnabled="{Binding HaeValilla}" Width="125" />
-                    </StackPanel>
-                    <TextBlock Grid.Column="1" Text="–" VerticalAlignment="Center" Margin="4,15,4,0" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                    <StackPanel Grid.Column="2">
-                        <TextBlock Text="Loppu pvm" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                        <CalendarDatePicker Name="dtpLoppu" SelectedDate="{Binding LoppuPvm}" IsEnabled="{Binding HaeValilla}" Width="125" />
-                    </StackPanel>
-                </Grid>
-            </Grid>
-
-            <!-- PÄIVÄMÄÄRÄ -->
+            <!-- YKSITTÄINEN PÄIVÄMÄÄRÄ (Kanavan jälkeen) -->
             <Grid Margin="0,0,14,5" RowDefinitions="Auto,Auto">
                 <CheckBox Grid.Row="1" 
                           Name="chkPaivalla" 
-                          Content="Hae päivämäärällä" 
                           IsChecked="{Binding HaePaivalla}" 
                           Margin="0,5,0,0" 
-                          Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                          Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                    <AccessText Text="Hae _päivämäärällä" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                </CheckBox>
                 <StackPanel Grid.Row="0">
-                    <TextBlock Text="Päivämäärä" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                    <CalendarDatePicker Name="dtpPaiva" SelectedDate="{Binding TarkkaPaiva}" IsEnabled="{Binding HaePaivalla}" Width="125" />
+                    <AccessText Text="Päivämää_rä" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                    <StackPanel Orientation="Horizontal" Spacing="0">
+                        <CalendarDatePicker Name="dtpPaiva" SelectedDate="{Binding TarkkaPaiva}" IsEnabled="{Binding HaePaivalla}" Width="125" Height="32" CornerRadius="4,0,0,4" />
+                        <UniformGrid Rows="2" Width="22" Height="32" IsEnabled="{Binding HaePaivalla}">
+                            <RepeatButton Command="{Binding SeuraavaPaivaCommand}"
+                                          Content="▲"
+                                          FontSize="8"
+                                          MinWidth="0"
+                                          MinHeight="0"
+                                          Padding="0"
+                                          HorizontalAlignment="Stretch"
+                                          VerticalAlignment="Stretch"
+                                          HorizontalContentAlignment="Center"
+                                          VerticalContentAlignment="Center"
+                                          CornerRadius="0,4,0,0"
+                                          IsTabStop="False"
+                                          ToolTip.Tip="Seuraava päivä" />
+                            <RepeatButton Command="{Binding EdellinenPaivaCommand}"
+                                          Content="▼"
+                                          FontSize="8"
+                                          MinWidth="0"
+                                          MinHeight="0"
+                                          Padding="0"
+                                          HorizontalAlignment="Stretch"
+                                          VerticalAlignment="Stretch"
+                                          HorizontalContentAlignment="Center"
+                                          VerticalContentAlignment="Center"
+                                          CornerRadius="0,0,4,0"
+                                          IsTabStop="False"
+                                          ToolTip.Tip="Edellinen päivä" />
+                        </UniformGrid>
+                    </StackPanel>
                 </StackPanel>
             </Grid>
 
-            <!-- VIIKONPÄIVÄ -->
-            <Grid Margin="0,0,14,5" RowDefinitions="Auto,Auto">
-                <CheckBox Grid.Row="1" 
-                          Name="chkViikonpaivalla" 
-                          Content="Hae viikonpäivällä" 
-                          IsChecked="{Binding HaeViikonpaivalla}" 
-                          Margin="0,5,0,0" 
-                          Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                <StackPanel Grid.Row="0">
-                    <TextBlock Text="Viikonpäivä" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                    <ComboBox SelectedIndex="{Binding ViikonpaivaIndeksi}" IsEnabled="{Binding HaeViikonpaivalla}" Width="125">
-                        <ComboBoxItem>maanantai</ComboBoxItem>
-                        <ComboBoxItem>tiistai</ComboBoxItem>
-                        <ComboBoxItem>keskiviikko</ComboBoxItem>
-                        <ComboBoxItem>torstai</ComboBoxItem>
-                        <ComboBoxItem>perjantai</ComboBoxItem>
-                        <ComboBoxItem>lauantai</ComboBoxItem>
-                        <ComboBoxItem>sunnuntai</ComboBoxItem>
-                    </ComboBox>
-                </StackPanel>
-            </Grid>
-
-            <!-- KELLONAIKA -->
-            <Grid Margin="0,0,14,5" RowDefinitions="Auto,Auto">
-                <CheckBox Grid.Row="1" 
-                          Name="chkKellonajalla" 
-                          Content="Hae kellonajalla" 
-                          IsChecked="{Binding HaeKellonajalla}" 
-                          Margin="0,5,0,0" 
-                          Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto">
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="Kellonaika" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                        <TextBox Text="{Binding KelloAlkuText}" IsEnabled="{Binding HaeKellonajalla}" Width="72" PlaceholderText="0:00" />
-                    </StackPanel>
-                    <TextBlock Grid.Column="1" Text="–" VerticalAlignment="Center" Margin="4,15,4,0" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                    <StackPanel Grid.Column="2">
-                        <TextBlock Text=" " Margin="0,0,0,5" />
-                        <TextBox Text="{Binding KelloLoppuText}" IsEnabled="{Binding HaeKellonajalla}" Width="72" PlaceholderText="23:59" />
-                    </StackPanel>
-                </Grid>
-            </Grid>
-
-            <!-- VUOSI -->
+            <!-- VUOSI (Kanavan jälkeen) -->
             <Grid Margin="0,0,14,5" RowDefinitions="Auto,Auto">
                 <CheckBox Grid.Row="1" 
                           Name="chkVuodella" 
-                          Content="Hae vuodella" 
                           IsChecked="{Binding HaeVuodella}" 
                           Margin="0,5,0,0" 
-                          Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                          Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                    <AccessText Text="Hae vuo_della" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                </CheckBox>
                 <StackPanel Grid.Row="0">
-                    <TextBlock Text="Vuosi" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
-                    <NumericUpDown Value="{Binding VuosiArvo}" 
+                    <AccessText Text="Vu_osi" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                    <NumericUpDown Name="nudVuosi"
+                                   Value="{Binding VuosiArvo}" 
                                    IsEnabled="{Binding HaeVuodella}" 
                                    Width="145" 
                                    Minimum="1900" 
@@ -232,55 +210,255 @@
                 </StackPanel>
             </Grid>
 
-            <!-- NAPIT-->
-            <Button Content="Tyhjennä suodattimet" 
-                    Command="{Binding TyhjennaCommand}" 
+            <!-- LAAJA TILA: LISÄSUODATTIMET SUORAAN YLÄPALKKISSA (Ikkuna >= 1500px) -->
+            <StackPanel Orientation="Horizontal" IsVisible="{Binding !OnkoKompaktiTila}">
+                <!-- PÄIVÄMÄÄRÄVÄLI -->
+                <Grid Margin="0,0,14,5" RowDefinitions="Auto,Auto">
+                    <CheckBox Grid.Row="1" 
+                              Name="chkValilla" 
+                              IsChecked="{Binding HaeValilla}" 
+                              Margin="0,5,0,0" 
+                              Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                        <AccessText Text="Hae päivämäärä_välillä" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                    </CheckBox>
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto">
+                        <StackPanel Grid.Column="0">
+                            <AccessText Text="Alku pv_m" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                            <CalendarDatePicker Name="dtpAlku" SelectedDate="{Binding AlkuPvm}" IsEnabled="{Binding HaeValilla}" Width="125" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="–" VerticalAlignment="Center" Margin="4,15,4,0" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                        <StackPanel Grid.Column="2">
+                            <AccessText Text="Lopp_u pvm" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                            <CalendarDatePicker Name="dtpLoppu" SelectedDate="{Binding LoppuPvm}" IsEnabled="{Binding HaeValilla}" Width="125" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- VIIKONPÄIVÄ -->
+                <Grid Margin="0,0,14,5" RowDefinitions="Auto,Auto">
+                    <CheckBox Grid.Row="1" 
+                              Name="chkViikonpaivalla" 
+                              IsChecked="{Binding HaeViikonpaivalla}" 
+                              Margin="0,5,0,0" 
+                              Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                        <AccessText Text="Hae vi_ikonpäivällä" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                    </CheckBox>
+                    <StackPanel Grid.Row="0">
+                        <AccessText Text="Viiko_npäivä" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                        <ComboBox Name="cmbViikonpaiva" SelectedIndex="{Binding ViikonpaivaIndeksi}" IsEnabled="{Binding HaeViikonpaivalla}" Width="125">
+                            <ComboBoxItem>maanantai</ComboBoxItem>
+                            <ComboBoxItem>tiistai</ComboBoxItem>
+                            <ComboBoxItem>keskiviikko</ComboBoxItem>
+                            <ComboBoxItem>torstai</ComboBoxItem>
+                            <ComboBoxItem>perjantai</ComboBoxItem>
+                            <ComboBoxItem>lauantai</ComboBoxItem>
+                            <ComboBoxItem>sunnuntai</ComboBoxItem>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- KELLONAIKA -->
+                <Grid Margin="0,0,14,5" RowDefinitions="Auto,Auto">
+                    <CheckBox Grid.Row="1" 
+                              Name="chkKellonajalla" 
+                              IsChecked="{Binding HaeKellonajalla}" 
+                              Margin="0,5,0,0" 
+                              Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                        <AccessText Text="Hae kellona_jalla" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                    </CheckBox>
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto">
+                        <StackPanel Grid.Column="0">
+                            <AccessText Text="K_ellonaika" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                            <TextBox Name="txtKelloAlku" Text="{Binding KelloAlkuText}" IsEnabled="{Binding HaeKellonajalla}" Width="72" PlaceholderText="0:00" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="–" VerticalAlignment="Center" Margin="4,15,4,0" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text=" " Margin="0,0,0,5" />
+                            <TextBox Name="txtKelloLoppu" Text="{Binding KelloLoppuText}" IsEnabled="{Binding HaeKellonajalla}" Width="72" PlaceholderText="23:59" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- TOIMITUS (Kellonajan vieressä) -->
+                <StackPanel Margin="0,0,14,5">
+                    <AccessText Text="_Toimitus" Margin="0,0,0,5" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                    <ComboBox Name="cmbToimitus" ItemsSource="{Binding Toimitukset}" SelectedItem="{Binding Toimitus}" Width="320" MaxDropDownHeight="450" AutoScrollToSelectedItem="True" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- TYHJENNÄ SUODATTIMET (Aina näkyvissä pääpalkissa) -->
+            <Button Command="{Binding TyhjennaCommand}" 
                     Margin="0,20,8,0" 
                     Height="32" 
                     Padding="14,0" 
                     HorizontalContentAlignment="Center" 
                     VerticalContentAlignment="Center" 
-                    VerticalAlignment="Top" />
-            <Button Content="Asetukset" 
-                    Click="Asetukset_Click" 
-                    Margin="0,20,8,0" 
-                    Height="32" 
-                    Padding="14,0" 
-                    HorizontalContentAlignment="Center" 
-                    VerticalContentAlignment="Center" 
-                    VerticalAlignment="Top" />
-            <Button Content="Tarkista päivitykset" 
-                    Click="TarkistaPaivitykset_Click" 
-                    Margin="0,20,0,0" 
-                    Height="32" 
-                    Padding="14,0" 
-                    HorizontalContentAlignment="Center" 
-                    VerticalContentAlignment="Center" 
-                    VerticalAlignment="Top" />
+                    VerticalAlignment="Top">
+                <AccessText Text="Tyhjennä _suodattimet" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+            </Button>
+
+            <!-- KOMPAKTI TILA: HAMPURILAISVALIKKO (Ikkuna < 1500px) -->
+            <DropDownButton Name="btnLisaSuodattimet" 
+                            IsVisible="{Binding OnkoKompaktiTila}" 
+                            Margin="0,20,8,0" 
+                            Height="32" 
+                            Padding="12,0" 
+                            VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Text="☰" FontSize="14" VerticalAlignment="Center" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                    <AccessText Text="_Lisäsuodattimet" VerticalAlignment="Center" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                    <Border IsVisible="{Binding OnkoAktiivisiaLisaSuodattimia}" 
+                            Background="{Binding ValintaTausta, Source={x:Static local:SovellusAsetukset.Instance}}" 
+                            CornerRadius="8" 
+                            Padding="6,1" 
+                            Margin="2,0,0,0" 
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding AktiivisetLisaSuodattimetLkm}" 
+                                   Foreground="White" 
+                                   FontSize="11" 
+                                   FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
+                <DropDownButton.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedRight">
+                        <Border Width="390" Padding="14" Background="{Binding IkkunanTausta, Source={x:Static local:SovellusAsetukset.Instance}}" BorderBrush="{Binding GridViivaVari, Source={x:Static local:SovellusAsetukset.Instance}}" BorderThickness="1" CornerRadius="6">
+                            <ScrollViewer MaxHeight="520" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel Spacing="12" Margin="0,0,4,0">
+                                    <!-- Otsikko ja sulkunappi -->
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="Lisäsuodattimet" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                                        <Button Grid.Column="1" Content="✕" Click="SuljeLisaSuodattimet_Click" Background="Transparent" BorderThickness="0" Padding="6,2" Cursor="Hand" ToolTip.Tip="Sulje valikko (Esc)"/>
+                                    </Grid>
+                                    <Separator Height="1" Background="{Binding GridViivaVari, Source={x:Static local:SovellusAsetukset.Instance}}" Margin="0,-4,0,2"/>
+
+                                    <!-- PÄIVÄMÄÄRÄVÄLI -->
+                                    <StackPanel Spacing="4">
+                                        <CheckBox IsChecked="{Binding HaeValilla}" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                                            <AccessText Text="Hae päivämäärä_välillä" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                                        </CheckBox>
+                                        <Grid ColumnDefinitions="*,Auto,*" Margin="24,2,0,0" IsEnabled="{Binding HaeValilla}">
+                                            <StackPanel Grid.Column="0">
+                                                <AccessText Text="Alku pv_m" FontSize="11" Foreground="{Binding ToissijainenTekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" Margin="0,0,0,2" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                                                <CalendarDatePicker Name="dtpAlkuFlyout" SelectedDate="{Binding AlkuPvm}" HorizontalAlignment="Stretch"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="–" VerticalAlignment="Center" Margin="6,14,6,0" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                                            <StackPanel Grid.Column="2">
+                                                <AccessText Text="Lopp_u pvm" FontSize="11" Foreground="{Binding ToissijainenTekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" Margin="0,0,0,2" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                                                <CalendarDatePicker Name="dtpLoppuFlyout" SelectedDate="{Binding LoppuPvm}" HorizontalAlignment="Stretch"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <!-- VIIKONPÄIVÄ -->
+                                    <StackPanel Spacing="4">
+                                        <CheckBox IsChecked="{Binding HaeViikonpaivalla}" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                                            <AccessText Text="Hae vi_ikonpäivällä" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                                        </CheckBox>
+                                        <StackPanel Margin="24,2,0,0" IsEnabled="{Binding HaeViikonpaivalla}">
+                                            <AccessText Text="Viiko_npäivä" FontSize="11" Foreground="{Binding ToissijainenTekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" Margin="0,0,0,2" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                                            <ComboBox Name="cmbViikonpaivaFlyout" SelectedIndex="{Binding ViikonpaivaIndeksi}" HorizontalAlignment="Stretch">
+                                                <ComboBoxItem>maanantai</ComboBoxItem>
+                                                <ComboBoxItem>tiistai</ComboBoxItem>
+                                                <ComboBoxItem>keskiviikko</ComboBoxItem>
+                                                <ComboBoxItem>torstai</ComboBoxItem>
+                                                <ComboBoxItem>perjantai</ComboBoxItem>
+                                                <ComboBoxItem>lauantai</ComboBoxItem>
+                                                <ComboBoxItem>sunnuntai</ComboBoxItem>
+                                            </ComboBox>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- KELLONAIKA -->
+                                    <StackPanel Spacing="4">
+                                        <CheckBox IsChecked="{Binding HaeKellonajalla}" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}">
+                                            <AccessText Text="Hae kellona_jalla" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                                        </CheckBox>
+                                        <StackPanel Margin="24,2,0,0" Spacing="2" IsEnabled="{Binding HaeKellonajalla}">
+                                            <AccessText Text="K_ellonaika" FontSize="11" Foreground="{Binding ToissijainenTekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                                            <Grid ColumnDefinitions="*,Auto,*">
+                                                <TextBox Name="txtKelloAlkuFlyout" Grid.Column="0" Text="{Binding KelloAlkuText}" PlaceholderText="0:00" HorizontalAlignment="Stretch"/>
+                                                <TextBlock Grid.Column="1" Text="–" VerticalAlignment="Center" Margin="6,0" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                                                <TextBox Grid.Column="2" Text="{Binding KelloLoppuText}" PlaceholderText="23:59" HorizontalAlignment="Stretch"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!-- TOIMITUS -->
+                                    <StackPanel Spacing="4">
+                                        <AccessText Text="_Toimitus" FontWeight="SemiBold" FontSize="12" Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                                        <ComboBox Name="cmbToimitusFlyout" 
+                                                  ItemsSource="{Binding Toimitukset}" 
+                                                  SelectedItem="{Binding Toimitus}" 
+                                                  HorizontalAlignment="Stretch" 
+                                                  MaxDropDownHeight="400" 
+                                                  AutoScrollToSelectedItem="True" />
+                                    </StackPanel>
+
+                                    <Separator Height="1" Background="{Binding GridViivaVari, Source={x:Static local:SovellusAsetukset.Instance}}" Margin="0,4,0,2"/>
+
+                                    <!-- PAINIKKEET ALHAALLA -->
+                                    <Grid ColumnDefinitions="*,*,*">
+                                        <Button Grid.Column="0" Click="Asetukset_Click" Margin="0,0,4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+                                            <AccessText Text="_Asetukset" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                                        </Button>
+                                        <Button Grid.Column="1" Content="Päivitykset" Click="TarkistaPaivitykset_Click" Margin="2,0,2,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                        <Button Grid.Column="2" Command="{Binding TyhjennaCommand}" Margin="4,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">
+                                            <AccessText Text="_Tyhjennä" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                                        </Button>
+                                    </Grid>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Flyout>
+                </DropDownButton.Flyout>
+            </DropDownButton>
+
+            <!-- LAAJA TILA: ASETUKSET JA PÄIVITYKSET (Ikkuna >= 1500px) -->
+            <StackPanel Orientation="Horizontal" IsVisible="{Binding !OnkoKompaktiTila}">
+                <Button Click="Asetukset_Click" 
+                        Margin="0,20,8,0" 
+                        Height="32" 
+                        Padding="14,0" 
+                        HorizontalContentAlignment="Center" 
+                        VerticalContentAlignment="Center" 
+                        VerticalAlignment="Top">
+                    <AccessText Text="_Asetukset" ShowAccessKey="{Binding NaytaPikanappainAlleviivaus, Source={x:Static local:SovellusAsetukset.Instance}}" />
+                </Button>
+                <Button Content="Tarkista päivitykset" 
+                        Click="TarkistaPaivitykset_Click" 
+                        Margin="0,20,0,0" 
+                        Height="32" 
+                        Padding="14,0" 
+                        HorizontalContentAlignment="Center" 
+                        VerticalContentAlignment="Center" 
+                        VerticalAlignment="Top" />
+            </StackPanel>
             </StackPanel>
         </Viewbox>
 
         <!-- ALAPALKKI: STATUS -->
-        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusTeksti}" Margin="0,4,0,0" Foreground="Gray" FontSize="11" />
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusTeksti}" Margin="0,4,0,0" Foreground="{Binding ToissijainenTekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}" FontSize="11" />
 
-        <!-- DATAGRID JA LATAUSANIMAATIO-->
+        <!-- DATAGRID JA LATAUSANIMAATIO SEKÄ KOROSTUSNAVIGOINTI -->
         <Grid>
             <DataGrid Name="OhjelmaGrid" 
                       ItemsSource="{Binding NaytettavatOhjelmat}" 
                       SelectedItem="{Binding ValittuOhjelma}"
                       AutoGenerateColumns="False" 
                       IsReadOnly="True" 
+                      CanUserResizeColumns="True"
+                      CanUserSortColumns="True"
                       GridLinesVisibility="All"
                       ClipboardCopyMode="None"
                       ScrollViewer.VerticalScrollBarVisibility="Visible"
                       ScrollViewer.HorizontalScrollBarVisibility="Auto"
                       ScrollViewer.AllowAutoHide="False"
+                      FontSize="{Binding HakutuloksetFonttikoko}"
                       RowHeight="{Binding HakutuloksetRivikorkeus}"
-                      RowBackground="{Binding RiviTausta, Source={x:Static local:SovellusAsetukset.Instance}}"
-                      HorizontalGridLinesBrush="{Binding GridViivaVari, Source={x:Static local:SovellusAsetukset.Instance}}"
-                      VerticalGridLinesBrush="{Binding GridViivaVari, Source={x:Static local:SovellusAsetukset.Instance}}"
-                      Foreground="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}"
-                      Background="{Binding IkkunanTausta, Source={x:Static local:SovellusAsetukset.Instance}}"
+                      HorizontalGridLinesBrush="{DynamicResource TvlrGridViivaVari}"
+                      VerticalGridLinesBrush="{DynamicResource TvlrGridViivaVari}"
+                      Foreground="{DynamicResource TvlrTekstiVari}"
+                      Background="{DynamicResource TvlrIkkunanTausta}"
                       LoadingRow="OhjelmaGrid_LoadingRow"
                       DoubleTapped="OhjelmaGrid_DoubleTapped" 
                       KeyDown="OhjelmaGrid_KeyDown"
@@ -296,69 +474,153 @@
                         <Setter Property="MinWidth" Value="18"/>
                     </Style>
 
-                    <!-- Fonttikoon dynaaminen skaalaus ja pystykeskitys -->
+                    <!-- Pystykeskitys ja tekstiväri -->
                     <Style Selector="DataGridCell TextBlock">
-                        <Setter Property="FontSize" Value="{Binding $parent[DataGrid].((local:MainWindowViewModel)DataContext).HakutuloksetFonttikoko}"/>
                         <Setter Property="VerticalAlignment" Value="Center"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TvlrTekstiVari}"/>
                     </Style>
 
                     <Style Selector="DataGridRow">
-                        <Setter Property="Background" Value="{Binding RiviTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                        <Setter Property="Background" Value="{DynamicResource TvlrRiviTausta}"/>
                     </Style>
                     <Style Selector="DataGridRow:nth-child(even)">
-                        <Setter Property="Background" Value="{Binding ParillinenRiviTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                        <Setter Property="Background" Value="{DynamicResource TvlrParillinenRiviTausta}"/>
                     </Style>
                     <Style Selector="DataGridRow.highlighted-row">
                         <Setter Property="Background" Value="#FF664400"/>
                         <Setter Property="FontWeight" Value="Bold"/>
                     </Style>
+
+                    <!-- Valitulla rivillä tausta pysyy normaalina, ei väritetä koko riviä siniseksi -->
                     <Style Selector="DataGridRow:selected">
-                        <Setter Property="Background" Value="{Binding ValintaTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/>
-                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="{DynamicResource TvlrRiviTausta}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TvlrTekstiVari}"/>
                     </Style>
                     <Style Selector="DataGridRow:nth-child(even):selected">
-                        <Setter Property="Background" Value="{Binding ValintaTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/>
-                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="{DynamicResource TvlrParillinenRiviTausta}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TvlrTekstiVari}"/>
                     </Style>
                     <Style Selector="DataGridRow.highlighted-row:selected">
-                        <Setter Property="Background" Value="{Binding ValintaTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/>
-                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="#FF664400"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TvlrTekstiVari}"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
                     </Style>
+
                     <Style Selector="DataGridCell">
                         <Setter Property="Padding" Value="4,0"/>
                     </Style>
+
+                    <!-- Valitun rivin ei-aktiiviset solut pysyvät normaaleina -->
+                    <Style Selector="DataGridCell:selected">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TvlrTekstiVari}"/>
+                    </Style>
+                    <Style Selector="DataGridCell:selected TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource TvlrTekstiVari}"/>
+                    </Style>
+
+                    <!-- Aktiivinen solu / sarake korostetaan selkeästi korostustaustalla ja valkoisella tekstillä -->
+                    <Style Selector="DataGridCell:current">
+                        <Setter Property="Background" Value="{DynamicResource TvlrValintaTausta}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                    </Style>
+                    <Style Selector="DataGridCell:current TextBlock">
+                        <Setter Property="Foreground" Value="White"/>
+                    </Style>
+                    <Style Selector="DataGridCell:current /template/ Rectangle#CurrencyVisual">
+                        <Setter Property="IsVisible" Value="False"/>
+                    </Style>
+
+                    <Style Selector="DataGridCell:selected:current">
+                        <Setter Property="Background" Value="{DynamicResource TvlrValintaTausta}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                    </Style>
+                    <Style Selector="DataGridCell:selected:current TextBlock">
+                        <Setter Property="Foreground" Value="White"/>
+                    </Style>
+                    <Style Selector="DataGridCell:selected:current /template/ Rectangle#CurrencyVisual">
+                        <Setter Property="IsVisible" Value="False"/>
+                    </Style>
+
+                    <!-- Piilotetaan pistekehys/focus-kehys solun päältä jotta väri on tasainen kuten vanhassa versiossa -->
+                    <Style Selector="DataGridCell:focus /template/ Grid#FocusVisual">
+                        <Setter Property="IsVisible" Value="False"/>
+                    </Style>
                     <Style Selector="DataGridColumnHeader">
-                        <Setter Property="Background" Value="{Binding OtsikkoTausta, Source={x:Static local:SovellusAsetukset.Instance}}"/>
-                        <Setter Property="Foreground" Value="{Binding TekstiVari, Source={x:Static local:SovellusAsetukset.Instance}}"/>
+                        <Setter Property="Focusable" Value="True"/>
+                        <Setter Property="IsTabStop" Value="False"/>
+                        <Setter Property="Background" Value="{DynamicResource TvlrOtsikkoTausta}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TvlrTekstiVari}"/>
                         <Setter Property="FontSize" Value="12"/>
-                        <Setter Property="FontFamily" Value="Segoe UI Emoji, Segoe UI, sans-serif"/>
-                        <Setter Property="Padding" Value="4,0"/>
+                        <Setter Property="FontFamily" Value="Segoe UI Emoji, Segoe UI Symbol, Segoe UI, sans-serif"/>
+                        <Setter Property="MinHeight" Value="32"/>
+                        <Setter Property="Padding" Value="6,0"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="SeparatorBrush" Value="{DynamicResource TvlrGridViivaVari}"/>
+                        <Setter Property="Template">
+                            <ControlTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Background="{TemplateBinding Background}">
+                                    <ContentPresenter Name="PART_ContentPresenter"
+                                                      Grid.Column="0"
+                                                      Margin="{TemplateBinding Padding}"
+                                                      Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                      TextElement.Foreground="{TemplateBinding Foreground}"
+                                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                    <Rectangle Name="VerticalSeparator"
+                                               Grid.Column="1"
+                                               Width="1"
+                                               Fill="{TemplateBinding SeparatorBrush}"
+                                               IsVisible="{TemplateBinding AreSeparatorsVisible}"
+                                               VerticalAlignment="Stretch"/>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter>
+                    </Style>
+                    <Style Selector="DataGridColumnHeader:focus">
+                        <Setter Property="Background" Value="{DynamicResource TvlrValintaTausta}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                    </Style>
+                    <Style Selector="DataGridColumnHeader:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Opacity" Value="0.82"/>
+                    </Style>
+                    <Style Selector="DataGridColumnHeader:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Opacity" Value="0.65"/>
                     </Style>
                 </DataGrid.Styles>
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="" Binding="{Binding VkopvStr}" Width="45"/>
-                    <DataGridTextColumn Header="Päivä" Binding="{Binding PaivaStr}" Width="105"/>
-                    <DataGridTextColumn Header="Kello" Binding="{Binding KelloStr}" Width="75"/>
-                    <DataGridTextColumn Header="Kesto" Binding="{Binding KestoStr}" Width="85"/>
-                    <DataGridTextColumn Header="Kanava" Binding="{Binding VerkkoNimi}" Width="120"/>
+                    <DataGridTextColumn Header="" Binding="{Binding VkopvStr}" Width="62" MinWidth="25" CanUserResize="True"/>
+                    <DataGridTextColumn Header="Päivä" Binding="{Binding PaivaStr}" Width="118" MinWidth="25" CanUserResize="True"/>
+                    <DataGridTextColumn Header="Kello" Binding="{Binding KelloStr}" Width="78" MinWidth="25" CanUserResize="True"/>
+                    <DataGridTextColumn Header="Kesto" Binding="{Binding KestoStr}" Width="94" MinWidth="25" CanUserResize="True"/>
+                    <DataGridTextColumn Header="Kanava" Binding="{Binding VerkkoNimi}" Width="134" MinWidth="25" CanUserResize="True"/>
                     
-                    <DataGridTemplateColumn Header="📄" Width="44" MinWidth="38">
+                    <DataGridTemplateColumn Header="📄" SortMemberPath="TIETOJA" CanUserSort="True" Width="48" MinWidth="25" CanUserResize="True">
+                        <DataGridTemplateColumn.HeaderTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{Binding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.HeaderTemplate>
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="local:TvlrRow">
                                 <TextBlock Text="{Binding KuvausIkoni}" 
                                            FontFamily="Segoe UI Emoji, Segoe UI Symbol, Segoe UI, sans-serif"
                                            ToolTip.Tip="{Binding KuvausVihje}"
+                                           Padding="0"
+                                           Margin="0"
                                            HorizontalAlignment="Center" 
                                            VerticalAlignment="Center"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <!-- NIMI SARAKE-->
-                    <DataGridTextColumn Header="Nimi" Binding="{Binding Nimi}" Width="*"/>
+                    <!-- NIMI SARAKE (Täysin vapaasti ja ilman lukkoa säädettävissä) -->
+                    <DataGridTextColumn Header="Nimi" Binding="{Binding Nimi}" Width="500" MinWidth="35" CanUserResize="True"/>
 
-                    <DataGridTemplateColumn Header="Tekstitys" Width="105">
+                    <DataGridTemplateColumn Header="Tekstitys" SortMemberPath="TEKS" CanUserSort="True" Width="105" MinWidth="25" CanUserResize="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="local:TvlrRow">
                                 <TextBlock Text="{Binding TEKS}" 
@@ -369,7 +631,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn Header="Selostus" Width="105">
+                    <DataGridTemplateColumn Header="Selostus" SortMemberPath="SELO" CanUserSort="True" Width="105" MinWidth="25" CanUserResize="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="local:TvlrRow">
                                 <TextBlock Text="{Binding SELO}" 
@@ -380,7 +642,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTextColumn Header="Toimitus" Binding="{Binding TEKI}" Width="320"/>
+                    <DataGridTextColumn Header="Toimitus" Binding="{Binding TEKI}" Width="320" MinWidth="25" CanUserResize="True"/>
                 </DataGrid.Columns>
             </DataGrid>
 
@@ -435,7 +697,7 @@
         </Grid>
     </DockPanel>
 
-        <!-- AUTOSCROLL-INDIKAATTORI-->
+        <!-- AUTOSCROLL-INDIKAATTORI (Hiiren rullapainike) -->
         <Canvas Name="AutoScrollCanvas" IsHitTestVisible="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
             <Border Name="AutoScrollIndicator" 
                     Width="32" Height="32" 
