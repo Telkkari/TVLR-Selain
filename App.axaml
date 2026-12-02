@@ -3,12 +3,13 @@
              x:Class="TVLR_Selain_3.App">
 
     <Application.Styles>
-        <FluentTheme />
+        <Fluent2Theme />
         <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
         <Style Selector="ScrollBar">
             <Setter Property="AllowAutoHide" Value="False" />
         </Style>
 
+        <!-- Estetään Tab-pysähdykset ja kohdistusongelmat passiivisissa säätimissä ja niiden sisäosissa -->
         <Style Selector="CalendarDatePicker:disabled">
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="IsTabStop" Value="False"/>
