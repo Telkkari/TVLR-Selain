@@ -16,10 +16,10 @@ public class TvlrRow
 
     public DateTime Paiva { get; set; } = DateTime.MinValue;
     public int Vuosi { get; set; }
+    public int GlobalIndex { get; set; }
     public byte Viikonpaiva { get; set; }
     public TimeSpan? KelloTimeSpan { get; set; }
     public TimeSpan? KestoTimeSpan { get; set; }
-    public string Verkko { get; set; } = "";
     public string VerkkoNimi { get; set; } = "";
 
     public string VkopvStr { get; set; } = "";
@@ -27,12 +27,12 @@ public class TvlrRow
     public string KelloStr { get; set; } = "";
     public string KestoStr { get; set; } = "";
 
-    public string KuvausIkoni => string.IsNullOrWhiteSpace(TIETOJA) ? "" : "📄";
-    public string KuvausVihje => string.IsNullOrWhiteSpace(TIETOJA) ? "" : "Ohjelmalla on kuvaustiedot (tuplaklikkaa avataksesi)";
+    public string KuvausIkoni => string.IsNullOrEmpty(TIETOJA) ? "" : "📄";
+    public string? KuvausVihje => string.IsNullOrEmpty(TIETOJA) ? null : "Ohjelmalla on kuvaustiedot (tuplaklikkaa avataksesi)";
 
     // Tekstitys- ja selostusvihjeet
-    public string TeksKuvaus => DecodeTeksTooltip(TEKS);
-    public string SeloKuvaus => DecodaSeloTooltip(SELO);
+    public string? TeksKuvaus => DecodeTeksTooltip(TEKS);
+    public string? SeloKuvaus => DecodaSeloTooltip(SELO);
 
     // Hakusanojen korostus
     public bool OnkoKorostettu { get; set; }
@@ -40,9 +40,9 @@ public class TvlrRow
     private static readonly ConcurrentDictionary<string, string> TeksCache = new(StringComparer.Ordinal);
     private static readonly ConcurrentDictionary<string, string> SeloCache = new(StringComparer.Ordinal);
 
-    public static string DecodeTeksTooltip(string code)
+    public static string? DecodeTeksTooltip(string code)
     {
-        if (string.IsNullOrWhiteSpace(code)) return "";
+        if (string.IsNullOrWhiteSpace(code)) return null;
         return TeksCache.GetOrAdd(code, static c =>
         {
             var clean = c.Trim().ToUpperInvariant().Replace(" ", "");
@@ -75,9 +75,9 @@ public class TvlrRow
         });
     }
 
-    public static string DecodaSeloTooltip(string code)
+    public static string? DecodaSeloTooltip(string code)
     {
-        if (string.IsNullOrWhiteSpace(code)) return "";
+        if (string.IsNullOrWhiteSpace(code)) return null;
         return SeloCache.GetOrAdd(code, static c =>
         {
             var clean = c.Trim().ToUpperInvariant().Replace(" ", "");
