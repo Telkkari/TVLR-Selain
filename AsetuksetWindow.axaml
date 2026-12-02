@@ -3,27 +3,93 @@
         xmlns:local="using:TVLR_Selain_3"
         x:Class="TVLR_Selain_3.AsetuksetWindow"
         x:DataType="local:SovellusAsetukset"
-        Title="Asetukset" Icon="/Assets/icon.ico" Width="550" Height="260"
+        Title="Asetukset" Icon="/Assets/icon.ico" Width="660" Height="500" MinWidth="590" MinHeight="420"
         WindowStartupLocation="CenterOwner"
+        FontFamily="{Binding KayttoliittymaFontti}"
+        Foreground="{Binding TekstiVari}"
         Background="{Binding IkkunanTausta}">
-    
-    <StackPanel Margin="20" Spacing="15">
-        <CheckBox Content="Näytä aina päällimmäisenä" IsChecked="{Binding AinaPaalla}" />
-        <CheckBox Content="Tarkista päivitykset käynnistyessä" IsChecked="{Binding AutoPaivitys}" />
-        
-        <StackPanel>
-            <TextBlock Text="Teema:" Margin="0,0,0,5"/>
-            <ComboBox SelectedIndex="{Binding Teema}" Width="200">
-                <ComboBoxItem>Vaalea</ComboBoxItem>
-                <ComboBoxItem>Tumma</ComboBoxItem>
-            </ComboBox>
-        </StackPanel>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,20,0,0">
+    <Grid RowDefinitions="*,Auto" Margin="20">
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="14" Margin="0,0,8,0">
+                <TextBlock Text="YLEISET JA KÄYTTÖ" FontSize="11" FontWeight="SemiBold" Foreground="#0078D7" />
+                <StackPanel Spacing="8">
+                    <CheckBox Content="Näytä aina päällimmäisenä" IsChecked="{Binding AinaPaalla}" />
+                    <CheckBox Content="Tarkista päivitykset käynnistyessä" IsChecked="{Binding AutoPaivitys}" />
+                    <CheckBox Content="Tallenna välilehdet ja hakutulokset ohjelman sulkeutuessa" IsChecked="{Binding TallennaValilehdet}" />
+                    <CheckBox Content="Näytä pikanäppäinten alleviivaukset (Alt-pikanäppäimet)" IsChecked="{Binding NaytaPikanappainAlleviivaus}" />
+                    <CheckBox Content="Säädä sarakkeiden leveyksiä automaattisesti ikkunan koon mukaan" IsChecked="{Binding AutomaattinenSarakeLeveys}" />
+                </StackPanel>
+
+                <Separator Height="1" Background="{Binding GridViivaVari}" Margin="0,4" />
+
+                <TextBlock Text="ULKOASU" FontSize="11" FontWeight="SemiBold" Foreground="#0078D7" />
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+                    <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                        <TextBlock Text="Väriteema:" />
+                        <ComboBox SelectedIndex="{Binding Teema}" HorizontalAlignment="Stretch">
+                            <ComboBoxItem>Vaalea</ComboBoxItem>
+                            <ComboBoxItem>Tumma</ComboBoxItem>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4">
+                        <TextBlock Text="Käyttöliittymän fontti:" />
+                        <ComboBox ItemsSource="{Binding SaatavillaOlevatFontit}"
+                                  SelectedItem="{Binding KayttoliittymaFonttiNimi}"
+                                  MaxDropDownHeight="400"
+                                  AutoScrollToSelectedItem="True"
+                                  HorizontalAlignment="Stretch" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="0" Spacing="4">
+                        <TextBlock Text="Korostusväri:" />
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                            <Border Grid.Column="0"
+                                    Width="32" Height="32"
+                                    CornerRadius="4"
+                                    BorderBrush="{Binding GridViivaVari}"
+                                    BorderThickness="1"
+                                    Background="{Binding ValintaTausta}" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                                <TextBlock Text="{Binding KorostusVariNayttoHex}" FontSize="12" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding KorostusVariRgbTeksti}" FontSize="11" Foreground="{Binding ToissijainenTekstiVari}" />
+                            </StackPanel>
+                            <Button Grid.Column="2"
+                                    Content="Muokkaa väriä..."
+                                    Click="ValitseKorostusVari_Click"
+                                    Height="32" />
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                        <TextBlock Text="Fontin väri:" />
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                            <Border Grid.Column="0"
+                                    Width="32" Height="32"
+                                    CornerRadius="4"
+                                    BorderBrush="{Binding GridViivaVari}"
+                                    BorderThickness="1"
+                                    Background="{Binding TekstiVari}" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                                <TextBlock Text="{Binding TekstiVariNayttoHex}" FontSize="12" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding TekstiVariRgbTeksti}" FontSize="11" Foreground="{Binding ToissijainenTekstiVari}" />
+                            </StackPanel>
+                            <Button Grid.Column="2"
+                                    Content="Muokkaa väriä..."
+                                    Click="ValitseTekstiVari_Click"
+                                    Height="32" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,16,0,0">
             <Button Content="Tietoja" Click="Tietoja_Click" />
             <Button Content="Pikanäppäimet" Click="Pikanappaimet_Click" />
             <Button Content="Kopiointipikanäppäimet" Click="Kopiointi_Click" />
             <Button Content="Tallenna" Click="Tallenna_Click" Background="#0078D7" Foreground="White" />
         </StackPanel>
-    </StackPanel>
+    </Grid>
 </Window>
