@@ -7,6 +7,8 @@
 ## Yleistä
 Tämä osio on kesken.
 
+Ohjelmassa voi selata ja hakea suomalaisten tv-kanavien ohjelmatietoja vuosilta 1979-2007.
+
 Ohjelmatietojen lähteet:
 https://elavaarkisto.kokeile.yle.fi/data/
 https://telkussa.fi/
