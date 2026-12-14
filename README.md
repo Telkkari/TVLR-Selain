@@ -1,4 +1,4 @@
-# TVLR-selain (tv-lähetysrekisterin selain)
+# TVLR-Selain (tv-lähetysrekisterin selain)
 
 <p align="center">
   <img src="https://github.com/Telkkari/TVLR-Selain/blob/a797988da2ca10099cc4a489d6f81e8d24989ec3/kuvakaappaus.png" width="920" alt="TVLR-Selain">
