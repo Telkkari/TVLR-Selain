@@ -1,33 +1,21 @@
-# TVLR-Selain
-TVLR-Selain on lähetysrekisterin selausohjelma.
-
-TÄMÄN OSION SISÄLTÖ ON VANHENTUNUT!  
+# TVLR-selain (tv-lähetysrekisterin selain)
 
 <p align="center">
   <img src="https://github.com/Telkkari/TVLR-Selain/blob/a797988da2ca10099cc4a489d6f81e8d24989ec3/kuvakaappaus.png" width="920" alt="TVLR-Selain">
 </p>
 
 ## Yleistä
-Ohjelma mahdollistaa Yleisradion TV-lähetysrekisterin (1985–1999) sekä vuosien 2001-2007 ohjelmatietojen selauksen ja hakemisen.
-Lähetysrekisteri sisältää kaikki TV1:n ja TV2:n lähetykset vuosilta 1985-1999 ja 2001-2007 sekä MTV:n ohjelmat vuosilta 1985–1992.
+Tämä osio on kesken.
 
-Lähetysrekisteristä myös löytyy vuosien 2001-2007 ohjelmatiedot; MTV3, Nelonen, Subtv, Yle Fem, Yle Teema, YLE24, TV Finland, MTV3+, Urheilukanava
-
-Lähdedata on peräisin Ylen elävästä arkistosta, telkussa.fi ja arkistoidusta netello.fi sivulta.
+Ohjelmatietojen lähteet:
 https://elavaarkisto.kokeile.yle.fi/data/
-
 https://telkussa.fi/
-
 https://web.archive.org/web/20160821021501/http://netello.fi/tv?MODULI_pvm=22012001
-
 https://files.mpoli.fi/software/TEXTS/TV-RADIO/
-
-
-**Ohjelma vaatii .NET Desktop Runtime 9.0 asennuksen.**
-  - Lataa: [https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/9.0.9/windowsdesktop-runtime-9.0.9-win-x64.exe](https://dotnet.microsoft.com/en-us/download/dotnet/9.0/runtime)
-
-## Mahdollisia lisäyksiä ohjelmaan:
-  - Linux ja Mac tuki
+https://web.archive.org/web/20000917221050/http://www.fi/tanaan/tv-opas/
+https://web.archive.org/web/19970817131201/http://www.freenet.hut.fi/ohjelmatiedot
+https://hs.fi/
+https://ohjelmatiedot.fi/
 
 ## Lisenssi
 
