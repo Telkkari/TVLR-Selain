@@ -4,7 +4,7 @@ TVLR-Selain on lähetysrekisterin selausohjelma.
 TÄMÄN OSION SISÄLTÖ ON VANHENTUNUT!  
 
 <p align="center">
-  <img src="https://github.com/Telkkari/TVLR-Selain/blob/444aecad49bf9126ac0bc0fd6e69f253c7c84901/TVLR-Selain%202.8.png" width="920" alt="TVLR-Selain">
+  <img src="https://github.com/Telkkari/TVLR-Selain/blob/a797988da2ca10099cc4a489d6f81e8d24989ec3/kuvakaappaus.png" width="920" alt="TVLR-Selain">
 </p>
 
 ## Yleistä
